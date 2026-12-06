@@ -85,7 +85,8 @@ class TasksViewModel(application: Application) : AndroidViewModel(application) {
     private var resultMessageShown: Boolean = false
 
     // This LiveData depends on another so we can use a transformation.
-    val empty: LiveData<Boolean> = Transformations.map(_items) {
+    // (lifecycle 2.6+: Transformations.map paso a ser la extension LiveData.map)
+    val empty: LiveData<Boolean> = _items.map {
         it.isEmpty()
     }
 
