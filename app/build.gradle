@@ -40,6 +40,12 @@ android {
     dataBinding {
         enableForTests = true
     }
+
+    // Paso 8.6: Robolectric usa el manifest y los recursos reales de la app
+    // (sin esto: "Manifest file location: null")
+    testOptions.unitTests {
+        includeAndroidResources = true
+    }
 }
 
 // Muestra en la terminal cada prueba con su resultado (lo que en Android Studio se ve en la ventana Run)
