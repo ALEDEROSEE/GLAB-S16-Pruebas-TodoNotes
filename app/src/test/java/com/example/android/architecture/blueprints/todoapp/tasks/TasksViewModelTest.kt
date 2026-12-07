@@ -8,26 +8,32 @@ import org.hamcrest.CoreMatchers.`is`
 import org.hamcrest.CoreMatchers.not
 import org.hamcrest.CoreMatchers.nullValue
 import org.hamcrest.MatcherAssert.assertThat
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
  * Prueba local del [TasksViewModel]. El ViewModel pide un Application en su constructor,
- * por eso se usa AndroidX Test (ApplicationProvider) con el runner AndroidJUnit4.
+ * por eso se usa AndroidX Test (ApplicationProvider) con el runner AndroidJUnit4 + Robolectric.
  */
 @RunWith(AndroidJUnit4::class)
 class TasksViewModelTest {
+
+    // Sujeto bajo prueba
+    private lateinit var tasksViewModel: TasksViewModel
 
     // Ejecuta cada tarea de Architecture Components de forma sincrona
     @get:Rule
     var instantExecutorRule = InstantTaskExecutorRule()
 
+    @Before
+    fun setupViewModel() {
+        tasksViewModel = TasksViewModel(ApplicationProvider.getApplicationContext())
+    }
+
     @Test
     fun addNewTask_setsNewTaskEvent() {
-        // Given: un TasksViewModel nuevo
-        val tasksViewModel = TasksViewModel(ApplicationProvider.getApplicationContext())
-
         // When: se agrega una tarea nueva
         tasksViewModel.addNewTask()
 
@@ -38,9 +44,6 @@ class TasksViewModelTest {
 
     @Test
     fun setFilterAllTasks_tasksAddViewVisible() {
-        // Given: un TasksViewModel nuevo
-        val tasksViewModel = TasksViewModel(ApplicationProvider.getApplicationContext())
-
         // When: el filtro es "todas las tareas"
         tasksViewModel.setFiltering(TasksFilterType.ALL_TASKS)
 
