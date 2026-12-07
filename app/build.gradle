@@ -47,7 +47,10 @@ tasks.withType(Test).configureEach {
     testLogging {
         events "passed", "failed", "skipped"
         exceptionFormat "full"
+        showStandardStreams true
     }
+    // Robolectric imprime con que SDK y que manifest/recursos arma cada prueba
+    systemProperty "robolectric.logging.enabled", "true"
 }
 
 dependencies {
@@ -77,6 +80,8 @@ dependencies {
     // AndroidX Test - JVM testing (ApplicationProvider y el runner AndroidJUnit4 en pruebas locales)
     testImplementation "androidx.test:core-ktx:$androidXTestCoreVersion"
     testImplementation "androidx.test.ext:junit-ktx:$androidXTestExtKotlinRunnerVersion"
+    // Robolectric: el entorno Android simulado que AndroidJUnit4 usa en pruebas locales
+    testImplementation "org.robolectric:robolectric:$robolectricVersion"
 
     // AndroidX Test - Instrumented testing
     androidTestImplementation "androidx.test.ext:junit:$androidXTestExtKotlinRunnerVersion"
