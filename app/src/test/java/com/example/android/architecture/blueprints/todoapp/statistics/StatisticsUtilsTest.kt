@@ -24,4 +24,38 @@ class StatisticsUtilsTest {
         assertThat(result.activeTasksPercent, `is`(100f))
         assertThat(result.completedTasksPercent, `is`(0f))
     }
+
+    @Test
+    fun getActiveAndCompletedStats_noActive_returnsZeroHundred() {
+        // Given: una sola tarea y ya esta completada
+        val tasks = listOf(
+            Task("title", "desc", isCompleted = true)
+        )
+
+        // When
+        val result = getActiveAndCompletedStats(tasks)
+
+        // Then: 0 % activas y 100 % completadas
+        assertThat(result.activeTasksPercent, `is`(0f))
+        assertThat(result.completedTasksPercent, `is`(100f))
+    }
+
+    @Test
+    fun getActiveAndCompletedStats_both_returnsFortySixty() {
+        // Given: 2 completadas y 3 activas (5 en total)
+        val tasks = listOf(
+            Task("title", "desc", isCompleted = true),
+            Task("title", "desc", isCompleted = true),
+            Task("title", "desc", isCompleted = false),
+            Task("title", "desc", isCompleted = false),
+            Task("title", "desc", isCompleted = false)
+        )
+
+        // When
+        val result = getActiveAndCompletedStats(tasks)
+
+        // Then: 2/5 = 40 % completadas y 3/5 = 60 % activas
+        assertThat(result.completedTasksPercent, `is`(40f))
+        assertThat(result.activeTasksPercent, `is`(60f))
+    }
 }
