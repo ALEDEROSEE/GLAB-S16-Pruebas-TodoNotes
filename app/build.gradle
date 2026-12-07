@@ -97,6 +97,8 @@ dependencies {
     // AndroidX Test - Instrumented testing
     androidTestImplementation "androidx.test.ext:junit:$androidXTestExtKotlinRunnerVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$espressoVersion"
+    // DrawerActions / NavigationViewActions para abrir el menu lateral en la prueba de integracion
+    androidTestImplementation "androidx.test.espresso:espresso-contrib:$espressoVersion"
 
     // Kotlin
     implementation "androidx.fragment:fragment-ktx:$fragmentKtxVersion"
