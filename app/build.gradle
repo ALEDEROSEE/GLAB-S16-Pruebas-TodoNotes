@@ -42,6 +42,14 @@ android {
     }
 }
 
+// Muestra en la terminal cada prueba con su resultado (lo que en Android Studio se ve en la ventana Run)
+tasks.withType(Test).configureEach {
+    testLogging {
+        events "passed", "failed", "skipped"
+        exceptionFormat "full"
+    }
+}
+
 dependencies {
 
     // App dependencies
