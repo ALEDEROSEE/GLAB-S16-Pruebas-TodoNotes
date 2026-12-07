@@ -23,6 +23,7 @@ ext {
     androidXAnnotations = '1.9.1'
     appCompatVersion = '1.7.1'
     archLifecycleVersion = '2.9.4'
+    archTestingVersion = '2.2.0'
     coroutinesVersion = '1.10.2'
     espressoVersion = '3.7.0'
     fragmentKtxVersion = '1.8.9'

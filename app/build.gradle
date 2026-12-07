@@ -82,6 +82,8 @@ dependencies {
     // Dependencies for local unit tests
     testImplementation "junit:junit:$junitVersion"
     testImplementation "org.hamcrest:hamcrest-all:$hamcrestVersion"
+    // InstantTaskExecutorRule: los trabajos de Architecture Components corren en el mismo hilo
+    testImplementation "androidx.arch.core:core-testing:$archTestingVersion"
 
     // AndroidX Test - JVM testing (ApplicationProvider y el runner AndroidJUnit4 en pruebas locales)
     testImplementation "androidx.test:core-ktx:$androidXTestCoreVersion"
