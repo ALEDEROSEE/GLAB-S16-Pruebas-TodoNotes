@@ -1,67 +1,47 @@
-(Deprecated) TO-DO Notes - Code for 5.1-5.3 Testing Codelab
-============================================================================
+# Laboratorio 16: Pruebas en Jetpack Compose (TO-DO Notes)
 
-> [!CAUTION]
-> This codelab is deprecated and it will be removed soon.
+Laboratorio 16 del curso **Programación en Móviles** de Tecsup (docente Benjamin Pareja). Contiene el codelab
+*Advanced Android in Kotlin 05.1: Testing Basics* hecho paso a paso sobre la app **TO-DO Notes**, más un extra:
+la pantalla de estadísticas pasa a **Jetpack Compose** y se prueba con `createComposeRule`.
 
-Code for the Advanced Android Kotlin Testing Codelab 5.1-5.3
+El codelab ya está retirado y su proyecto base (`starter_code`, 2021) no compila con el JDK 25 de Android Studio,
+así que el primer commit es el proyecto original tal como venía y el segundo es la migración.
 
-Introduction
-------------
+## Video
 
-TO-DO Notes is an app where you to write down tasks to complete. The app displays them in a list.
-You can then mark them as completed or not, filter them and delete them.
+[`demo/GLAB-S16-video-pruebas.mp4`](demo/GLAB-S16-video-pruebas.mp4) (4 min): la app funcionando, la salida real de
+Gradle en los pasos clave, las 6 pruebas instrumentadas corriendo solas en el emulador y la versión con Compose.
 
-![App main screen, screenshot](screenshot.png)
+## Qué se hizo
 
-This codelab has four branches, representing different code states:
+| Paso | Qué hay en el repositorio |
+|------|---------------------------|
+| Proyecto base | AGP 7.0.3 / Gradle 7.0.2 / Kotlin 1.5.31 → AGP 9.3.1 / Gradle 9.5.0 / Kotlin 2.2.10 integrado. Room pasa a KSP, data binding usa `com.android.legacy-kapt`, Safe Args 2.10.1, `namespace` y `buildConfig`. |
+| 5 | `testLogging` para ver cada prueba en la terminal; una aserción que falla a propósito y luego se quita. |
+| 6 | `StatisticsUtilsTest` con Hamcrest y `MatcherAssert.assertThat` (el de `org.junit.Assert` está deprecado). |
+| 7 | Más pruebas y TDD: lista vacía (daba `NaN`) y `null` (lanzaba `NullPointerException`); después el arreglo. |
+| 8 | `TasksViewModelTest` con AndroidX Test (`ApplicationProvider`, `AndroidJUnit4`) + Robolectric 4.18.1 e `includeAndroidResources`. |
+| 9 | `InstantTaskExecutorRule` y `LiveDataTestUtil.getOrAwaitValue` adaptado a `Observer.onChanged(value: T)`. |
+| 10 | Segunda prueba del ViewModel y `@Before`. |
+| Extra Compose | `StatisticsScreen` (Compose) dentro del `StatisticsFragment` con `ComposeView`; `StatisticsScreenTest` (3 pruebas con `createComposeRule`) y `StatisticsIntegrationTest` (2 pruebas con la app real, Espresso + Compose). |
 
-* [starter_code](https://github.com/googlecodelabs/android-testing/tree/starter_code)
-* [end_codelab_1](https://github.com/googlecodelabs/android-testing/tree/end_codelab_1)
-* [end_codelab_2](https://github.com/googlecodelabs/android-testing/tree/end_codelab_2)
-* [end_codelab_3](https://github.com/googlecodelabs/android-testing/tree/end_codelab_3)
+Resultado: **8 pruebas locales** y **6 pruebas instrumentadas** en verde. La historia completa está en
+`git log --oneline --reverse` (un commit por cambio).
 
-The codelabs in this series are:
-* [Testing Basics](https://codelabs.developers.google.com/codelabs/advanced-android-kotlin-training-testing-basics)
-* [Introduction to Test Doubles and Dependency Injection](https://codelabs.developers.google.com/codelabs/advanced-android-kotlin-training-testing-test-doubles)
-* [Survey of Testing Topics](https://codelabs.developers.google.com/codelabs/advanced-android-kotlin-training-testing-survey)
+## Cómo correrlo
 
+Requiere Android Studio con su JBR (JDK 25) y un emulador o teléfono con Android 7.0 (API 24) o superior.
 
-Pre-requisites
---------------
+```powershell
+.\gradlew assembleDebug
+.\gradlew testDebugUnitTest            # pruebas locales (JVM + Robolectric)
+.\gradlew connectedDebugAndroidTest    # pruebas instrumentadas (necesita el emulador encendido)
+```
 
-You should be familiar with:
+Las pruebas de Compose comparan textos como `Active tasks: 60.0%`, así que asumen el emulador en inglés (con
+otro idioma `String.format` puede usar coma decimal).
 
-* The Kotlin programming language, including [Kotlin coroutines](https://developer.android.com/kotlin/coroutines) and their interaction with [Android Jetpack components](https://developer.android.com/topic/libraries/architecture/coroutines).
-* The following core Android Jetpack libraries: [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel),
- [LiveData](https://developer.android.com/topic/libraries/architecture/livedata),
-  [Navigation Component](https://developer.android.com/guide/navigation) and 
-  [Data Binding](https://developer.android.com/topic/libraries/data-binding).
-* Application architecture, following the pattern from the [Guide to app architecture](https://developer.android.com/jetpack/docs/guide) and [Android Fundamentals codelabs](https://developer.android.com/courses/kotlin-android-fundamentals/toc).
+## Créditos
 
-
-Getting Started
----------------
-
-1. Download and run the app.
-2. Check out one of the codelabs mentioned above.
-
-License
--------
-
-Copyright 2019 Google, Inc.
-
-Licensed to the Apache Software Foundation (ASF) under one or more contributor
-license agreements.  See the NOTICE file distributed with this work for
-additional information regarding copyright ownership.  The ASF licenses this
-file to you under the Apache License, Version 2.0 (the "License"); you may not
-use this file except in compliance with the License.  You may obtain a copy of
-the License at
-
-  http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
-WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
-License for the specific language governing permissions and limitations under
-the License.
+El código base es de Google (*android-testing*, rama `starter_code`, licencia Apache 2.0); su README original está
+en [`docs/README-codelab-original.md`](docs/README-codelab-original.md) y la licencia en [`LICENSE`](LICENSE).
