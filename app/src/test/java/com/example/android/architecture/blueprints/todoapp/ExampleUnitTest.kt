@@ -13,6 +13,5 @@ class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
         assertEquals(4, 2 + 2)
-        assertEquals(3, 1 + 1) // falla a proposito (paso 5, step 2 del codelab)
     }
 }
