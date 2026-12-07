@@ -58,4 +58,26 @@ class StatisticsUtilsTest {
         assertThat(result.completedTasksPercent, `is`(40f))
         assertThat(result.activeTasksPercent, `is`(60f))
     }
+
+    // --- TDD: primero las pruebas del bug, despues el arreglo ---
+
+    @Test
+    fun getActiveAndCompletedStats_empty_returnsZeros() {
+        // When: no hay ninguna tarea
+        val result = getActiveAndCompletedStats(emptyList())
+
+        // Then: los dos porcentajes deben ser 0
+        assertThat(result.activeTasksPercent, `is`(0f))
+        assertThat(result.completedTasksPercent, `is`(0f))
+    }
+
+    @Test
+    fun getActiveAndCompletedStats_error_returnsZeros() {
+        // When: hubo un error al cargar las tareas y la lista llega como null
+        val result = getActiveAndCompletedStats(null)
+
+        // Then: los dos porcentajes deben ser 0
+        assertThat(result.activeTasksPercent, `is`(0f))
+        assertThat(result.completedTasksPercent, `is`(0f))
+    }
 }
