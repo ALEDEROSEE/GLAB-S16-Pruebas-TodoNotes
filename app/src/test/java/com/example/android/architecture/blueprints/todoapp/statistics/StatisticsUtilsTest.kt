@@ -1,7 +1,8 @@
 package com.example.android.architecture.blueprints.todoapp.statistics
 
 import com.example.android.architecture.blueprints.todoapp.data.Task
-import org.junit.Assert.assertEquals
+import org.hamcrest.Matchers.`is`
+import org.junit.Assert.assertThat
 import org.junit.Test
 
 /**
@@ -11,16 +12,16 @@ class StatisticsUtilsTest {
 
     @Test
     fun getActiveAndCompletedStats_noCompleted_returnsHundredZero() {
-        // Una sola tarea y esta activa
+        // Given: una sola tarea y esta activa
         val tasks = listOf<Task>(
             Task("title", "desc", isCompleted = false)
         )
 
-        // Se llama a la funcion con esa lista
+        // When: se calculan las estadisticas
         val result = getActiveAndCompletedStats(tasks)
 
-        // 0 % completadas y 100 % activas
-        assertEquals(result.completedTasksPercent, 0f)
-        assertEquals(result.activeTasksPercent, 100f)
+        // Then: 0 % completadas y 100 % activas
+        assertThat(result.activeTasksPercent, `is`(100f))
+        assertThat(result.completedTasksPercent, `is`(0f))
     }
 }
