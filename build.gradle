@@ -7,6 +7,8 @@ plugins {
     id 'com.android.legacy-kapt' version '9.3.1' apply false
     id 'com.google.devtools.ksp' version '2.2.10-2.0.2' apply false
     id 'androidx.navigation.safeargs.kotlin' version '2.10.1' apply false
+    // Lab 16 (extra): compilador de Compose; con Kotlin 2.x va como plugin y con la misma version de Kotlin
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.2.10' apply false
 }
 
 // Define versions in a single place
@@ -24,6 +26,7 @@ ext {
     appCompatVersion = '1.7.1'
     archLifecycleVersion = '2.9.4'
     archTestingVersion = '2.2.0'
+    composeBomVersion = '2026.02.01'
     coroutinesVersion = '1.10.2'
     espressoVersion = '3.7.0'
     fragmentKtxVersion = '1.8.9'

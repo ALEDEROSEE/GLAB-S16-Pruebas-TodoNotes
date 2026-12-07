@@ -5,6 +5,7 @@ plugins {
     // Room pasa de kapt a KSP
     id 'com.google.devtools.ksp'
     id 'androidx.navigation.safeargs.kotlin'
+    id 'org.jetbrains.kotlin.plugin.compose'
 }
 
 android {
@@ -36,6 +37,8 @@ android {
         dataBinding true
         // AGP 8+ ya no genera BuildConfig por defecto (TodoApplication usa BuildConfig.DEBUG)
         buildConfig true
+        // Lab 16 (extra): la pantalla de estadisticas ahora es Compose
+        compose true
     }
     dataBinding {
         enableForTests = true
@@ -97,4 +100,17 @@ dependencies {
 
     // Kotlin
     implementation "androidx.fragment:fragment-ktx:$fragmentKtxVersion"
+
+    // Jetpack Compose (pantalla de estadisticas)
+    implementation platform("androidx.compose:compose-bom:$composeBomVersion")
+    implementation "androidx.compose.ui:ui"
+    implementation "androidx.compose.material3:material3"
+    implementation "androidx.compose.runtime:runtime-livedata"
+    implementation "androidx.compose.ui:ui-tooling-preview"
+    debugImplementation "androidx.compose.ui:ui-tooling"
+
+    // Pruebas de UI con Compose (createComposeRule) en el emulador
+    androidTestImplementation platform("androidx.compose:compose-bom:$composeBomVersion")
+    androidTestImplementation "androidx.compose.ui:ui-test-junit4"
+    debugImplementation "androidx.compose.ui:ui-test-manifest"
 }
